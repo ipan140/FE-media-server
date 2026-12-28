@@ -1,0 +1,1392 @@
+---
+import '../styles/global.css';
+import { site } from '../site.config';
+
+const brandVars = {
+  'brand-50': site.colors.brand50,
+  'brand-100': site.colors.brand100,
+  'brand-500': site.colors.brand500,
+  'brand-600': site.colors.brand600,
+  'brand-700': site.colors.brand700,
+  'brand-900': site.colors.brand900,
+};
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard — Media Cloud</title>
+    <style is:global define:vars={{
+      b50: site.colors.brand50,
+      b100: site.colors.brand100,
+      b500: site.colors.brand500,
+      b600: site.colors.brand600,
+      b700: site.colors.brand700,
+      b900: site.colors.brand900,
+    }}>
+      :root {
+        --brand-50: var(--b50);
+        --brand-100: var(--b100);
+        --brand-500: var(--b500);
+        --brand-600: var(--b600);
+        --brand-700: var(--b700);
+        --brand-900: var(--b900);
+      }
+    </style>
+  </head>
+  <body class="min-h-screen bg-slate-50 font-sans text-slate-800 antialiased">
+    <div class="flex min-h-screen">
+      <!-- Sidebar (mengikuti tema emerald astro-balcao) -->
+      <aside id="sidebar" class="w-60 shrink-0 sticky top-0 h-screen bg-brand-700 text-white hidden md:flex flex-col justify-between transition-all duration-200">
+        <div>
+          <div class="px-5 h-16 flex items-center gap-3 border-b border-white/10">
+            <div class="w-8 h-8 rounded-lg bg-white text-brand-700 flex items-center justify-center font-extrabold text-sm shrink-0">
+              M
+            </div>
+            <span class="sidebar-label font-bold text-base tracking-tight whitespace-nowrap">Media Cloud</span>
+          </div>
+
+          <nav class="p-3 space-y-1 text-sm font-medium">
+            <button data-nav="dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-white/15 text-white transition cursor-pointer" title="Dashboard">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+              <span class="sidebar-label whitespace-nowrap">Dashboard</span>
+            </button>
+            <button data-nav="files" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-brand-100 hover:bg-white/10 hover:text-white transition cursor-pointer" title="Files / Storage">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg>
+              <span class="sidebar-label whitespace-nowrap">Files / Storage</span>
+            </button>
+            <button data-nav="images" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-brand-100 hover:bg-white/10 hover:text-white transition cursor-pointer" title="Images">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+              <span class="sidebar-label whitespace-nowrap">Images</span>
+            </button>
+            <button data-nav="audio" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-brand-100 hover:bg-white/10 hover:text-white transition cursor-pointer" title="Audio">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+              <span class="sidebar-label whitespace-nowrap">Audio</span>
+            </button>
+            <button data-nav="documents" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-brand-100 hover:bg-white/10 hover:text-white transition cursor-pointer" title="Documents">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/></svg>
+              <span class="sidebar-label whitespace-nowrap">Documents</span>
+            </button>
+            <button data-nav="trash" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-brand-100 hover:bg-white/10 hover:text-white transition cursor-pointer" title="Trash">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              <span class="sidebar-label whitespace-nowrap">Trash</span>
+            </button>
+            <button data-nav="plan" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-brand-100 hover:bg-white/10 hover:text-white transition cursor-pointer" title="Plan &amp; Upgrade">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <span class="sidebar-label whitespace-nowrap">Plan &amp; Upgrade</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="p-3 border-t border-white/10">
+          <button id="logout-btn" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-brand-100 hover:bg-white/10 hover:text-white text-sm font-medium transition cursor-pointer" title="Keluar">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            <span class="sidebar-label whitespace-nowrap">Keluar</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Area -->
+      <div class="flex-1 flex flex-col min-w-0">
+        <!-- Top Bar -->
+        <header class="sticky top-0 z-30 h-16 bg-white border-b border-slate-200 px-6 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <button id="sidebar-toggle" class="p-2 -ml-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition cursor-pointer" title="Toggle Sidebar" aria-label="Toggle Sidebar">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+            </button>
+            <h1 class="text-lg font-bold text-slate-900">Dashboard</h1>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <div class="relative hidden sm:block">
+              <input
+                id="search-input"
+                type="text"
+                placeholder="Cari file, gambar, audio..."
+                class="w-64 rounded-full border border-slate-300 bg-slate-50 pl-9 pr-4 py-1.5 text-sm outline-none focus:border-brand-600 focus:bg-white transition"
+              />
+              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </div>
+            <span id="plan-badge" class="hidden sm:inline-flex items-center rounded-full bg-brand-100 text-brand-900 px-3 py-1 text-xs font-bold uppercase">
+              FREE
+            </span>
+            <div class="relative">
+              <button id="profile-btn" class="flex items-center gap-2.5 rounded-full bg-slate-50 hover:bg-slate-100 border border-slate-200 pl-1.5 pr-3 py-1 transition cursor-pointer">
+                <div id="user-avatar" class="w-8 h-8 rounded-full bg-brand-700 text-white flex items-center justify-center font-bold text-xs">
+                  D
+                </div>
+                <div class="hidden sm:block text-left leading-tight">
+                  <p class="text-[10px] text-slate-400">Hi,</p>
+                  <p id="user-name-short" class="text-xs font-bold text-slate-800 max-w-[130px] truncate">demo@example.com</p>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+
+              <div id="profile-menu" class="hidden absolute right-0 mt-2 w-64 rounded-2xl bg-white border border-slate-200 shadow-xl shadow-slate-200/60 overflow-hidden z-50">
+                <div class="p-4 border-b border-slate-100 flex items-center gap-3">
+                  <div id="menu-avatar" class="w-10 h-10 rounded-full bg-brand-700 text-white flex items-center justify-center font-bold text-sm shrink-0">
+                    D
+                  </div>
+                  <div class="min-w-0">
+                    <p id="menu-user-name" class="text-sm font-bold text-slate-900 truncate">demo@example.com</p>
+                    <p id="menu-user-plan" class="text-xs text-slate-500">Media Cloud • FREE</p>
+                  </div>
+                </div>
+                <div class="p-1.5 text-sm">
+                  <button id="menu-profile-btn" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-700 hover:bg-slate-50 transition cursor-pointer">
+                    <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    <span>Profil Saya</span>
+                  </button>
+                  <button id="menu-logout-btn" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-red-600 hover:bg-red-50 transition cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    <span>Sign out</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- Content -->
+        <main class="p-6 space-y-6 max-w-7xl w-full mx-auto">
+          <div id="toast" class="hidden rounded-xl px-4 py-3 text-sm font-medium"></div>
+
+          <!-- VIEW: DASHBOARD OVERVIEW -->
+          <div id="view-dashboard" class="space-y-6">
+          <!-- Overview Header -->
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <h2 class="text-xl font-bold text-slate-900">Overview</h2>
+              <span id="file-pill" class="rounded-full bg-brand-50 text-brand-700 border border-brand-100 px-3 py-1 text-xs font-semibold">
+                files: 0
+              </span>
+              <span id="api-status" class="rounded-full bg-brand-50 text-brand-700 border border-brand-100 px-3 py-1 text-xs font-semibold">
+                BE Terhubung
+              </span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="inline-flex rounded-full bg-white border border-slate-200 p-1 text-xs font-semibold">
+                <button data-range="7" class="range-btn px-3 py-1 rounded-full text-slate-500 hover:text-brand-700 cursor-pointer">7D</button>
+                <button data-range="30" class="range-btn px-3 py-1 rounded-full bg-brand-100 text-brand-900 cursor-pointer">30D</button>
+                <button data-range="90" class="range-btn px-3 py-1 rounded-full text-slate-500 hover:text-brand-700 cursor-pointer">90D</button>
+              </div>
+              <label class="btn-ghost !py-2 !px-4 !text-xs cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                UPLOAD FILE
+                <input id="file-upload-input" type="file" multiple class="hidden" />
+              </label>
+              <button id="refresh-btn" class="btn-primary !py-2 !px-4 !text-xs cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+                REFRESH
+              </button>
+            </div>
+          </div>
+
+          <!-- 4 KPI Cards -->
+          <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="card !p-5 flex items-start justify-between">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Total File</p>
+                <p id="kpi-total-files" class="text-3xl font-extrabold text-slate-900 mt-1">0</p>
+                <p class="text-xs text-slate-500 mt-2">Koleksi aktif</p>
+              </div>
+              <div class="w-10 h-10 rounded-full bg-brand-50 text-brand-700 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg>
+              </div>
+            </div>
+
+            <div class="card !p-5 flex items-start justify-between">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Storage Terpakai</p>
+                <p id="kpi-storage-used" class="text-3xl font-extrabold text-slate-900 mt-1">0 B</p>
+                <p id="kpi-storage-limit" class="text-xs mt-2">
+                  <span class="rounded-full bg-brand-50 text-brand-700 px-2 py-0.5 font-semibold">0%</span>
+                  <span class="text-slate-500 ml-1">dari 1 GB</span>
+                </p>
+              </div>
+              <div class="w-10 h-10 rounded-full bg-brand-50 text-brand-700 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/></svg>
+              </div>
+            </div>
+
+            <div class="card !p-5 flex items-start justify-between">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Total Media</p>
+                <p id="kpi-total-media" class="text-3xl font-extrabold text-slate-900 mt-1">0</p>
+                <p class="text-xs text-slate-500 mt-2">Gambar, Audio &amp; Video</p>
+              </div>
+              <div class="w-10 h-10 rounded-full bg-brand-50 text-brand-700 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+              </div>
+            </div>
+
+            <div class="card !p-5 flex items-start justify-between">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Dokumen</p>
+                <p id="kpi-total-docs" class="text-3xl font-extrabold text-slate-900 mt-1">0</p>
+                <p class="text-xs text-slate-500 mt-2">PDF &amp; berkas lainnya</p>
+              </div>
+              <div class="w-10 h-10 rounded-full bg-brand-50 text-brand-700 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/></svg>
+              </div>
+            </div>
+          </section>
+
+          <!-- Charts Row -->
+          <section class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <!-- Area Chart -->
+            <div class="lg:col-span-2 card">
+              <h3 class="text-sm font-bold text-slate-900 mb-4">Tren Upload (Harian)</h3>
+              <svg viewBox="0 0 600 180" class="w-full h-44 overflow-visible">
+                <defs>
+                  <linearGradient id="brandArea" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#14a374" stop-opacity="0.32" />
+                    <stop offset="100%" stop-color="#14a374" stop-opacity="0.02" />
+                  </linearGradient>
+                </defs>
+                <g stroke="#e2e8f0" stroke-width="1">
+                  <line x1="0" y1="30" x2="600" y2="30" />
+                  <line x1="0" y1="75" x2="600" y2="75" />
+                  <line x1="0" y1="120" x2="600" y2="120" />
+                  <line x1="0" y1="165" x2="600" y2="165" />
+                </g>
+                <path
+                  id="trend-area"
+                  d="M0,165 L600,165 Z"
+                  fill="url(#brandArea)"
+                />
+                <path
+                  id="trend-line"
+                  d="M0,165 L600,165"
+                  fill="none"
+                  stroke="#0b6a4e"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <div id="trend-labels" class="flex justify-between text-[11px] text-slate-400 mt-2">
+                <span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span>
+              </div>
+            </div>
+
+            <!-- Donut Chart -->
+            <div class="card flex flex-col justify-between">
+              <h3 class="text-sm font-bold text-slate-900 mb-4">Komposisi Tipe File</h3>
+              <div class="flex items-center justify-center">
+                <svg id="donut-svg" viewBox="0 0 120 120" class="w-36 h-36 -rotate-90">
+                  <circle cx="60" cy="60" r="44" fill="none" stroke="#e2e8f0" stroke-width="18" />
+                </svg>
+              </div>
+              <div id="donut-legend" class="flex flex-wrap justify-center gap-x-4 gap-y-1.5 text-xs text-slate-500 mt-4">
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-brand-700"></span>Images (0)</span>
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-brand-500"></span>Audio (0)</span>
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-brand-900"></span>PDF (0)</span>
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-slate-400"></span>Lainnya (0)</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Bottom Row -->
+          <section class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <!-- Bar Chart -->
+            <div class="card">
+              <h3 class="text-sm font-bold text-slate-900 mb-5">File per Kategori</h3>
+              <div id="category-bars" class="h-44 flex items-end justify-between gap-3 px-2 border-b border-slate-200">
+              </div>
+              <div class="flex justify-between gap-3 px-2 pt-2 text-[11px] text-slate-500 font-medium text-center">
+                <span class="flex-1">Gambar</span>
+                <span class="flex-1">Audio</span>
+                <span class="flex-1">Video</span>
+                <span class="flex-1">PDF</span>
+                <span class="flex-1">Doc</span>
+                <span class="flex-1">Lainnya</span>
+              </div>
+            </div>
+
+            <!-- Live Files List -->
+            <div class="card">
+              <div class="flex items-center justify-between mb-4">
+                <h3 id="list-title" class="text-sm font-bold text-slate-900">File Terbaru</h3>
+                <span id="list-count" class="text-xs text-slate-400">0 item</span>
+              </div>
+              <div id="files-list" class="space-y-2.5 max-h-64 overflow-y-auto pr-1">
+                <p class="text-sm text-slate-400 py-8 text-center">Memuat data dari backend...</p>
+              </div>
+            </div>
+          </section>
+          </div>
+
+          <!-- VIEW: DEDICATED TAB UI (Files / Images / Audio / Documents / Trash) -->
+          <div id="view-tab" class="hidden space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <h2 id="tab-heading" class="text-xl font-bold text-slate-900">Files / Storage</h2>
+                <p id="tab-subtitle" class="text-sm text-slate-500 mt-0.5">Kelola semua file Anda</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="create-folder-btn" class="hidden btn-ghost !py-2 !px-4 !text-xs cursor-pointer">
+                  + BUAT FOLDER
+                </button>
+                <label id="upload-folder-label" class="hidden btn-ghost !py-2 !px-4 !text-xs cursor-pointer">
+                  UPLOAD FOLDER
+                  <input id="folder-upload-input" type="file" webkitdirectory multiple class="hidden" />
+                </label>
+                <label class="btn-ghost !py-2 !px-4 !text-xs cursor-pointer">
+                  UPLOAD FILE
+                  <input id="tab-upload-input" type="file" multiple class="hidden" />
+                </label>
+                <button id="tab-refresh-btn" class="btn-primary !py-2 !px-4 !text-xs cursor-pointer">
+                  REFRESH
+                </button>
+              </div>
+            </div>
+
+            <div id="tab-content" class="card">
+              <p class="text-sm text-slate-400 py-10 text-center">Memuat data...</p>
+            </div>
+          </div>
+
+          <!-- VIEW: ACCOUNT / PROFIL SAYA -->
+          <div id="view-account" class="hidden py-4 flex justify-center">
+            <div class="w-full max-w-lg card !p-8 shadow-lg shadow-slate-200/60">
+              <div class="flex flex-col items-center mb-6">
+                <img id="acc-avatar-preview" src="" alt="Avatar" class="hidden w-24 h-24 rounded-full object-cover border-4 border-brand-100" />
+                <div id="acc-avatar-fallback" class="w-24 h-24 rounded-full bg-brand-700 text-white flex items-center justify-center font-bold text-3xl border-4 border-brand-100">
+                  D
+                </div>
+                <label class="mt-3 text-xs font-bold text-brand-700 hover:text-brand-900 cursor-pointer">
+                  Ubah Foto Profile
+                  <input id="acc-avatar-input" type="file" accept="image/*" class="hidden" />
+                </label>
+              </div>
+              <form id="acc-profile-form" class="space-y-4">
+                <div>
+                  <label for="acc-username" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Nama / Username</label>
+                  <input id="acc-username" type="text" required class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-500/20 transition" />
+                </div>
+                <div>
+                  <label for="acc-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Email</label>
+                  <input id="acc-email" type="email" required class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-500/20 transition" />
+                </div>
+                <div>
+                  <label for="acc-plan" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Plan</label>
+                  <input id="acc-plan" type="text" disabled value="FREE" class="w-full rounded-xl border border-slate-200 bg-slate-100 px-4 py-2.5 text-sm text-slate-500 cursor-not-allowed" />
+                </div>
+                <div class="pt-2">
+                  <button type="submit" class="btn-primary !rounded-xl px-6 cursor-pointer">Simpan Perubahan</button>
+                </div>
+              </form>
+            </div>
+          </div>
+          <!-- VIEW: PLAN & UPGRADE -->
+          <div id="view-plan" class="hidden space-y-6">
+            <div>
+              <h2 class="text-xl font-bold text-slate-900">Plan &amp; Langganan</h2>
+              <p class="text-sm text-slate-500 mt-0.5">Pilih paket penyimpanan sesuai kebutuhan Anda</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl">
+              <div class="card flex flex-col justify-between border-2 border-brand-500/40">
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-lg font-bold text-slate-900">Free Plan</h3>
+                    <span id="badge-free-plan" class="rounded-full bg-brand-100 text-brand-900 px-3 py-0.5 text-xs font-bold">AKTIF</span>
+                  </div>
+                  <p class="text-3xl font-extrabold text-slate-900">Rp 0 <span class="text-sm font-normal text-slate-500">/ bulan</span></p>
+                  <ul class="mt-5 space-y-2.5 text-sm text-slate-600">
+                    <li>✓ Kapasitas Storage <strong>1 GB</strong></li>
+                    <li>✓ Upload &amp; Download semua tipe file</li>
+                    <li>✓ Galeri Foto, Audio &amp; PDF</li>
+                  </ul>
+                </div>
+                <button disabled class="mt-6 w-full rounded-xl border border-slate-200 bg-slate-100 py-2.5 text-xs font-bold text-slate-500 cursor-not-allowed">
+                  Paket Dasar
+                </button>
+              </div>
+
+              <div class="card flex flex-col justify-between border-2 border-brand-700">
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-lg font-bold text-brand-900">Pro Plan</h3>
+                    <span id="badge-pro-plan" class="hidden rounded-full bg-brand-700 text-white px-3 py-0.5 text-xs font-bold">AKTIF</span>
+                  </div>
+                  <p class="text-3xl font-extrabold text-slate-900">Rp 49.000 <span class="text-sm font-normal text-slate-500">/ bulan</span></p>
+                  <ul class="mt-5 space-y-2.5 text-sm text-slate-600">
+                    <li>✓ Kapasitas Storage <strong>100 GB</strong></li>
+                    <li>✓ Semua fitur Free Plan</li>
+                    <li>✓ Prioritas streaming &amp; share link</li>
+                  </ul>
+                </div>
+                <button id="upgrade-pro-btn" class="mt-6 btn-primary w-full !rounded-xl cursor-pointer">
+                  Upgrade ke Pro
+                </button>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      import Swal from 'sweetalert2';
+      import {
+        API_BASE_URL,
+        apiFetch,
+        clearAuth,
+        formatBytes,
+        getToken,
+        getUser,
+      } from '../lib/api';
+
+      if (!getToken()) {
+        window.location.href = '/login';
+      }
+
+      const user = getUser();
+      const avatarEl = document.getElementById('user-avatar')!;
+      const menuAvatarEl = document.getElementById('menu-avatar')!;
+      const displayName = user?.username || user?.email || 'demo@example.com';
+      const initial = displayName.charAt(0).toUpperCase();
+      avatarEl.textContent = initial;
+      menuAvatarEl.textContent = initial;
+      document.getElementById('user-name-short')!.textContent = displayName;
+      document.getElementById('menu-user-name')!.textContent = displayName;
+
+      const profileBtn = document.getElementById('profile-btn')!;
+      const profileMenu = document.getElementById('profile-menu')!;
+      profileBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        profileMenu.classList.toggle('hidden');
+      });
+      document.addEventListener('click', () => profileMenu.classList.add('hidden'));
+      document.getElementById('menu-logout-btn')!.addEventListener('click', () => {
+        clearAuth();
+        window.location.href = '/login';
+      });
+      document.getElementById('menu-profile-btn')!.addEventListener('click', () => {
+        profileMenu.classList.add('hidden');
+        activeTab = 'account';
+        document.querySelectorAll('.nav-btn').forEach((b) => {
+          b.className = 'nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-brand-100 hover:bg-white/10 hover:text-white transition cursor-pointer';
+        });
+        renderFiles();
+      });
+
+      const accUsername = document.getElementById('acc-username') as HTMLInputElement;
+      const accEmail = document.getElementById('acc-email') as HTMLInputElement;
+      const accPlan = document.getElementById('acc-plan') as HTMLInputElement;
+      const accAvatarPreview = document.getElementById('acc-avatar-preview') as HTMLImageElement;
+      const accAvatarFallback = document.getElementById('acc-avatar-fallback')!;
+
+      accUsername.value = user?.username || (user?.email ? user.email.split('@')[0] : 'demo');
+      accEmail.value = user?.email || 'demo@example.com';
+      accAvatarFallback.textContent = (accUsername.value || 'D').charAt(0).toUpperCase();
+
+      const savedAccAvatar = localStorage.getItem('media_cloud_avatar');
+      if (savedAccAvatar) {
+        accAvatarPreview.src = savedAccAvatar;
+        accAvatarPreview.classList.remove('hidden');
+        accAvatarFallback.classList.add('hidden');
+      }
+
+      document.getElementById('acc-avatar-input')?.addEventListener('change', (e) => {
+        const file = (e.target as HTMLInputElement).files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const dataUrl = String(reader.result || '');
+          localStorage.setItem('media_cloud_avatar', dataUrl);
+          accAvatarPreview.src = dataUrl;
+          accAvatarPreview.classList.remove('hidden');
+          accAvatarFallback.classList.add('hidden');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('acc-profile-form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const tkn = getToken();
+        const updated = {
+          ...(getUser() ?? {}),
+          username: accUsername.value.trim(),
+          email: accEmail.value.trim(),
+        };
+        if (tkn) setAuth(tkn, updated);
+        document.getElementById('user-name-short')!.textContent = updated.username || updated.email;
+        document.getElementById('menu-user-name')!.textContent = updated.username || updated.email;
+        showToast('Perubahan profil disimpan.');
+      });
+
+      function showToast(msg: string, isError = false) {
+        Swal.fire({
+          toast: true,
+          position: 'top-end',
+          icon: isError ? 'error' : 'success',
+          title: msg,
+          showConfirmButton: false,
+          timer: 3000,
+          timerProgressBar: true,
+        });
+      }
+
+      interface FileItem {
+        id: string;
+        original_name?: string;
+        filename?: string;
+        mime_type?: string;
+        size_bytes?: number;
+        size?: number;
+        created_at?: string;
+      }
+
+      let activeRange = 30;
+
+      interface FolderItem {
+        id: string;
+        name: string;
+        parent_id?: string | null;
+      }
+
+      let allFiles: FileItem[] = [];
+      let allFolders: FolderItem[] = [];
+      let trashFiles: FileItem[] = [];
+      let activeTab = 'dashboard';
+      let currentFolder: string | null = null;
+      let currentPage = 1;
+      const pageSize = 10;
+
+      const tabTitles: Record<string, string> = {
+        dashboard: 'File Terbaru',
+        files: 'Semua File (/api/v1/storage/files)',
+        images: 'Gambar (/api/v1/images)',
+        audio: 'Audio (/api/v1/audio)',
+        documents: 'Dokumen (/api/v1/documents)',
+        trash: 'Trash (/api/v1/storage/trash)',
+      };
+
+      function getFilteredItems(): FileItem[] {
+        const q = (document.getElementById('search-input') as HTMLInputElement).value.trim().toLowerCase();
+        let base = activeTab === 'trash' ? trashFiles : allFiles;
+
+        if (activeTab === 'images') {
+          base = base.filter((f) => (f.mime_type ?? '').startsWith('image/'));
+        } else if (activeTab === 'audio') {
+          base = base.filter((f) => (f.mime_type ?? '').startsWith('audio/'));
+        } else if (activeTab === 'documents') {
+          base = base.filter((f) => !(f.mime_type ?? '').match(/^(image|audio|video)\//));
+        }
+
+        return q
+          ? base.filter((f) => (f.original_name || f.filename || '').toLowerCase().includes(q))
+          : base;
+      }
+
+      const tabMeta: Record<string, { title: string; subtitle: string }> = {
+        files: { title: 'Files / Storage', subtitle: 'Kelola seluruh file, unduh, atau pindahkan ke Trash' },
+        images: { title: 'Galeri Foto (Images)', subtitle: 'Koleksi gambar Anda dari Media Cloud' },
+        audio: { title: 'Musik & Audio', subtitle: 'Daftar file audio yang tersimpan' },
+        documents: { title: 'Dokumen & PDF', subtitle: 'Berkas PDF dan dokumen lainnya' },
+        trash: { title: 'Trash / Recycle Bin', subtitle: 'Pulihkan file atau hapus secara permanen' },
+      };
+
+      const icons = {
+        open: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg>`,
+        view: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>`,
+        move: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`,
+        download: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`,
+        trash: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>`,
+        restore: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>`,
+      };
+
+      const iconBtn = (cls: string, attrs: string, svg: string, title: string) =>
+        `<button ${attrs} title="${title}" aria-label="${title}" class="w-8 h-8 inline-flex items-center justify-center rounded-full transition cursor-pointer ${cls}">${svg}</button>`;
+
+      function buildRowHtml(f: FileItem, isTrash = false): string {
+        const name = f.original_name || f.filename || f.id;
+        const size = formatBytes(f.size_bytes ?? f.size ?? 0);
+        const mime = f.mime_type || 'file';
+        const actions = isTrash
+          ? `${iconBtn('bg-brand-100 text-brand-900 hover:bg-brand-700 hover:text-white', `data-action="restore" data-id="${f.id}"`, icons.restore, 'Restore')}
+             ${iconBtn('bg-red-50 text-red-700 hover:bg-red-600 hover:text-white', `data-action="perm-delete" data-id="${f.id}"`, icons.trash, 'Hapus Permanen')}`
+          : `${mime.startsWith('image/') ? iconBtn('bg-brand-50 text-brand-700 hover:bg-brand-700 hover:text-white', `data-action="view" data-id="${f.id}" data-name="${name}"`, icons.view, 'Lihat Gambar') : ''}
+             ${iconBtn('bg-slate-100 text-slate-700 hover:bg-slate-200', `data-action="move" data-id="${f.id}"`, icons.move, 'Pindah ke Folder')}
+             ${iconBtn('bg-brand-100 text-brand-900 hover:bg-brand-700 hover:text-white', `data-action="download" data-id="${f.id}" data-name="${name}"`, icons.download, 'Unduh')}
+             ${iconBtn('bg-red-50 text-red-700 hover:bg-red-600 hover:text-white', `data-action="trash" data-id="${f.id}"`, icons.trash, 'Hapus')}`;
+
+        return `
+          <div class="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 hover:border-brand-500 transition">
+            <div class="min-w-0">
+              <p class="text-sm font-semibold text-slate-800 truncate">${name}</p>
+              <p class="text-xs text-slate-500 truncate">${mime} • ${size}</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">${actions}</div>
+          </div>
+        `;
+      }
+
+      function updateCharts() {
+        const imgC = allFiles.filter((f) => (f.mime_type ?? '').startsWith('image/')).length;
+        const audC = allFiles.filter((f) => (f.mime_type ?? '').startsWith('audio/')).length;
+        const vidC = allFiles.filter((f) => (f.mime_type ?? '').startsWith('video/')).length;
+        const pdfC = allFiles.filter((f) => (f.mime_type ?? '').includes('pdf')).length;
+        const docC = allFiles.filter((f) => (f.mime_type ?? '').match(/word|document|sheet|excel|text/)).length;
+        const othC = Math.max(0, allFiles.length - imgC - audC - vidC - pdfC - docC);
+
+        // Donut Chart
+        const total = Math.max(1, allFiles.length);
+        const circ = 276.46;
+        const segments = [
+          { count: imgC, color: '#0b6a4e' },
+          { count: audC, color: '#14a374' },
+          { count: pdfC, color: '#08392b' },
+          { count: vidC + docC + othC, color: '#94a3b8' },
+        ];
+        let offset = 0;
+        const circles = segments
+          .filter((s) => s.count > 0)
+          .map((s) => {
+            const len = (s.count / total) * circ;
+            const c = `<circle cx="60" cy="60" r="44" fill="none" stroke="${s.color}" stroke-width="18" stroke-dasharray="${len.toFixed(1)} ${circ}" stroke-dashoffset="${(-offset).toFixed(1)}" />`;
+            offset += len;
+            return c;
+          })
+          .join('');
+        const donutSvg = document.getElementById('donut-svg');
+        if (donutSvg) {
+          donutSvg.innerHTML = `<circle cx="60" cy="60" r="44" fill="none" stroke="#e2e8f0" stroke-width="18" />${circles}`;
+        }
+        const donutLegend = document.getElementById('donut-legend');
+        if (donutLegend) {
+          donutLegend.innerHTML = `
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-brand-700"></span>Images (${imgC})</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-brand-500"></span>Audio (${audC})</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-brand-900"></span>PDF (${pdfC})</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-slate-400"></span>Lainnya (${vidC + docC + othC})</span>
+          `;
+        }
+
+        // Bar Chart
+        const cats = [
+          { count: imgC, color: 'bg-brand-700' },
+          { count: audC, color: 'bg-brand-500' },
+          { count: vidC, color: 'bg-brand-600' },
+          { count: pdfC, color: 'bg-brand-900' },
+          { count: docC, color: 'bg-brand-500/70' },
+          { count: othC, color: 'bg-slate-400' },
+        ];
+        const maxCat = Math.max(1, ...cats.map((c) => c.count));
+        const barsEl = document.getElementById('category-bars');
+        if (barsEl) {
+          barsEl.innerHTML = cats
+            .map((c) => {
+              const h = c.count === 0 ? 4 : Math.max(14, Math.round((c.count / maxCat) * 100));
+              return `<div class="flex-1 flex flex-col items-center justify-end h-full gap-1">
+                <span class="text-[10px] font-bold text-slate-500">${c.count}</span>
+                <div class="w-full rounded-t-md ${c.color} transition-all" style="height: ${h}%"></div>
+              </div>`;
+            })
+            .join('');
+        }
+
+        // Area Chart (Tren Upload berdasarkan activeRange: 7D / 30D / 90D)
+        const now = Date.now();
+        const bucketCount = activeRange === 7 ? 7 : activeRange === 30 ? 4 : 3;
+        const bucketMs = (activeRange * 86400000) / bucketCount;
+        const counts = new Array(bucketCount).fill(0);
+
+        for (const f of allFiles) {
+          const t = f.created_at ? new Date(f.created_at).getTime() : now;
+          const age = now - t;
+          if (age >= 0 && age <= activeRange * 86400000) {
+            const idx = Math.min(bucketCount - 1, Math.max(0, bucketCount - 1 - Math.floor(age / bucketMs)));
+            counts[idx]++;
+          }
+        }
+
+        const maxVal = Math.max(1, ...counts);
+        const pts = counts.map((v, i) => {
+          const x = bucketCount === 1 ? 300 : Math.round((i / (bucketCount - 1)) * 600);
+          const y = Math.round(160 - (v / maxVal) * 125);
+          return { x, y };
+        });
+        const lineD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x},${p.y}`).join(' ');
+        const areaD = `${lineD} L600,165 L0,165 Z`;
+        document.getElementById('trend-line')?.setAttribute('d', lineD);
+        document.getElementById('trend-area')?.setAttribute('d', areaD);
+
+        const labelsEl = document.getElementById('trend-labels');
+        if (labelsEl) {
+          const labels =
+            activeRange === 7
+              ? ['H-6', 'H-5', 'H-4', 'H-3', 'H-2', 'Kemarin', 'Hari ini']
+              : activeRange === 30
+                ? ['Minggu 1', 'Minggu 2', 'Minggu 3', 'Minggu 4']
+                : ['Bulan 1', 'Bulan 2', 'Bulan 3'];
+          labelsEl.innerHTML = labels.map((l, idx) => `<span>${l} (${counts[idx] ?? 0})</span>`).join('');
+        }
+      }
+
+      function renderFiles() {
+        const viewDash = document.getElementById('view-dashboard')!;
+        const viewTab = document.getElementById('view-tab')!;
+        const viewAccount = document.getElementById('view-account')!;
+        const viewPlan = document.getElementById('view-plan')!;
+
+        viewDash.classList.add('hidden');
+        viewTab.classList.add('hidden');
+        viewAccount.classList.add('hidden');
+        viewPlan.classList.add('hidden');
+
+        if (activeTab === 'dashboard') {
+          viewDash.classList.remove('hidden');
+        } else if (activeTab === 'account') {
+          viewAccount.classList.remove('hidden');
+          if (accPlan) accPlan.value = document.getElementById('plan-badge')?.textContent || 'FREE';
+          return;
+        } else if (activeTab === 'plan') {
+          viewPlan.classList.remove('hidden');
+          const curPlan = (document.getElementById('plan-badge')?.textContent || 'FREE').trim().toUpperCase();
+          document.getElementById('badge-free-plan')?.classList.toggle('hidden', curPlan === 'PRO');
+          document.getElementById('badge-pro-plan')?.classList.toggle('hidden', curPlan !== 'PRO');
+          return;
+        } else {
+          viewTab.classList.remove('hidden');
+          const meta = tabMeta[activeTab] ?? { title: activeTab, subtitle: '' };
+          document.getElementById('tab-heading')!.textContent = meta.title;
+          document.getElementById('tab-subtitle')!.textContent = meta.subtitle;
+        }
+
+        const listEl = document.getElementById('files-list')!;
+        const tabContentEl = document.getElementById('tab-content')!;
+        const filtered = getFilteredItems();
+
+        // Render dashboard recent files
+        document.getElementById('list-count')!.textContent = `${allFiles.length} item`;
+        listEl.innerHTML =
+          allFiles.length === 0
+            ? `<p class="text-sm text-slate-400 py-8 text-center">Belum ada file. Klik <strong>UPLOAD FILE</strong> untuk mencoba.</p>`
+            : allFiles.slice(0, 10).map((f) => buildRowHtml(f, false)).join('');
+
+        const createFolderBtn = document.getElementById('create-folder-btn')!;
+        const uploadFolderLabel = document.getElementById('upload-folder-label')!;
+        if (activeTab === 'files') {
+          createFolderBtn.classList.remove('hidden');
+          uploadFolderLabel.classList.remove('hidden');
+        } else {
+          createFolderBtn.classList.add('hidden');
+          uploadFolderLabel.classList.add('hidden');
+        }
+
+        if (activeTab === 'dashboard') return;
+
+        if (filtered.length === 0) {
+          tabContentEl.innerHTML =
+            activeTab === 'trash'
+              ? `<p class="text-sm text-slate-400 py-12 text-center">Trash kosong.</p>`
+              : `<p class="text-sm text-slate-400 py-12 text-center">Belum ada item di kategori ini. Klik <strong>UPLOAD FILE</strong> untuk menambahkan.</p>`;
+          return;
+        }
+
+        if (activeTab === 'files') {
+          const dropzoneHtml = `
+            <div id="dropzone" class="mb-5 rounded-xl border-2 border-dashed border-brand-500/40 bg-brand-50/40 p-5 text-center transition hover:border-brand-600">
+              <p class="text-sm font-semibold text-brand-900">Seret &amp; lepas file atau folder ke sini</p>
+              <p class="text-xs text-slate-500 mt-1">Atau gunakan tombol <strong>UPLOAD FILE</strong> / <strong>UPLOAD FOLDER</strong> di atas</p>
+            </div>
+          `;
+
+          // Kumpulkan nama folder unik dari backend + prefix nama file (mis. Test1231/...)
+          const folderNames = new Set<string>(allFolders.map((f) => f.name));
+          for (const f of filtered) {
+            const name = f.original_name || f.filename || '';
+            const slash = name.indexOf('/');
+            if (slash > 0) folderNames.add(name.slice(0, slash));
+          }
+
+          const renderTable = (rows: FileItem[]) => {
+            if (rows.length === 0) {
+              return `<p class="text-sm text-slate-400 py-8 text-center">Tidak ada file di sini.</p>`;
+            }
+            return `
+              <div class="overflow-x-auto rounded-xl border border-slate-200">
+                <table class="w-full text-left text-sm border-collapse">
+                  <thead class="bg-slate-50 text-xs font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200">
+                    <tr>
+                      <th class="px-4 py-3">Nama File</th>
+                      <th class="px-4 py-3">Tipe</th>
+                      <th class="px-4 py-3">Ukuran</th>
+                      <th class="px-4 py-3 text-right">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200 bg-white">
+                    ${rows
+                      .map((f) => {
+                        const rawName = f.original_name || f.filename || f.id;
+                        const displayName = currentFolder && rawName.startsWith(`${currentFolder}/`)
+                          ? rawName.slice(currentFolder.length + 1)
+                          : rawName;
+                        const size = formatBytes(f.size_bytes ?? f.size ?? 0);
+                        const mime = f.mime_type || 'file';
+                        return `
+                          <tr class="hover:bg-slate-50/80 transition">
+                            <td class="px-4 py-3 font-medium text-slate-800">${displayName}</td>
+                            <td class="px-4 py-3 text-slate-500">${mime}</td>
+                            <td class="px-4 py-3 text-slate-500">${size}</td>
+                            <td class="px-4 py-3 text-right space-x-1 whitespace-nowrap">
+                              ${mime.startsWith('image/') ? iconBtn('bg-brand-50 text-brand-700 hover:bg-brand-700 hover:text-white', `data-action="view" data-id="${f.id}" data-name="${displayName}"`, icons.view, 'Lihat Gambar') : ''}
+                              ${iconBtn('bg-slate-100 text-slate-700 hover:bg-slate-200', `data-action="move" data-id="${f.id}"`, icons.move, 'Pindah ke Folder')}
+                              ${iconBtn('bg-brand-100 text-brand-900 hover:bg-brand-700 hover:text-white', `data-action="download" data-id="${f.id}" data-name="${displayName}"`, icons.download, 'Unduh')}
+                              ${iconBtn('bg-red-50 text-red-700 hover:bg-red-600 hover:text-white', `data-action="trash" data-id="${f.id}"`, icons.trash, 'Hapus')}
+                            </td>
+                          </tr>
+                        `;
+                      })
+                      .join('')}
+                  </tbody>
+                </table>
+              </div>
+            `;
+          };
+
+          if (currentFolder) {
+            const folderFiles = filtered.filter((f) =>
+              (f.original_name || f.filename || '').startsWith(`${currentFolder}/`)
+            );
+            tabContentEl.innerHTML = `
+              ${dropzoneHtml}
+              <div class="flex items-center justify-between mb-4">
+                <button id="back-folders-btn" class="inline-flex items-center gap-2 text-sm font-semibold text-brand-700 hover:text-brand-900 cursor-pointer">
+                  ← Semua Folder <span class="text-slate-400">/</span> <span class="text-slate-900">${currentFolder}</span>
+                </button>
+                <span class="rounded-full bg-brand-100 text-brand-900 px-3 py-0.5 text-xs font-bold">${folderFiles.length} file</span>
+              </div>
+              ${renderTable(folderFiles)}
+            `;
+            document.getElementById('back-folders-btn')?.addEventListener('click', () => {
+              currentFolder = null;
+              renderFiles();
+          updateCharts();
+            });
+          } else {
+            const rootFiles = filtered.filter((f) => !(f.original_name || f.filename || '').includes('/'));
+            const folderRowsHtml = Array.from(folderNames)
+              .map((fname) => {
+                const folderBytes = filtered
+                  .filter((f) => (f.original_name || f.filename || '').startsWith(`${fname}/`))
+                  .reduce((sum, f) => sum + (f.size_bytes ?? f.size ?? 0), 0);
+                return `
+                <tr class="hover:bg-brand-50/50 transition cursor-pointer" data-open-folder="${fname}">
+                  <td class="px-4 py-3 font-semibold text-brand-900 flex items-center gap-2.5">
+                    <svg class="w-4 h-4 text-brand-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg>
+                    <span>${fname}</span>
+                  </td>
+                  <td class="px-4 py-3 text-slate-500">Folder</td>
+                  <td class="px-4 py-3 text-slate-500">${formatBytes(folderBytes)}</td>
+                  <td class="px-4 py-3 text-right space-x-1 whitespace-nowrap">
+                    ${iconBtn('bg-brand-100 text-brand-900 hover:bg-brand-700 hover:text-white', `data-open-folder="${fname}"`, icons.open, 'Buka Folder')}
+                    ${iconBtn('bg-red-50 text-red-700 hover:bg-red-600 hover:text-white', `data-delete-folder="${fname}"`, icons.trash, 'Hapus Folder')}
+                  </td>
+                </tr>`;
+              })
+              .join('');
+
+            const fileRowsHtml = rootFiles
+              .map((f) => {
+                const rawName = f.original_name || f.filename || f.id;
+                const size = formatBytes(f.size_bytes ?? f.size ?? 0);
+                const mime = f.mime_type || 'file';
+                return `
+                  <tr class="hover:bg-slate-50/80 transition">
+                    <td class="px-4 py-3 font-medium text-slate-800">${rawName}</td>
+                    <td class="px-4 py-3 text-slate-500">${mime}</td>
+                    <td class="px-4 py-3 text-slate-500">${size}</td>
+                    <td class="px-4 py-3 text-right space-x-1 whitespace-nowrap">
+                      ${iconBtn('bg-slate-100 text-slate-700 hover:bg-slate-200', `data-action="move" data-id="${f.id}"`, icons.move, 'Pindah ke Folder')}
+                      ${iconBtn('bg-brand-100 text-brand-900 hover:bg-brand-700 hover:text-white', `data-action="download" data-id="${f.id}" data-name="${rawName}"`, icons.download, 'Unduh')}
+                      ${iconBtn('bg-red-50 text-red-700 hover:bg-red-600 hover:text-white', `data-action="trash" data-id="${f.id}"`, icons.trash, 'Hapus')}
+                    </td>
+                  </tr>
+                `;
+              })
+              .join('');
+
+            const unifiedTableHtml =
+              folderNames.size === 0 && rootFiles.length === 0
+                ? `<p class="text-sm text-slate-400 py-8 text-center">Belum ada folder atau file.</p>`
+                : `
+                  <div class="overflow-x-auto rounded-xl border border-slate-200">
+                    <table class="w-full text-left text-sm border-collapse">
+                      <thead class="bg-slate-50 text-xs font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200">
+                        <tr>
+                          <th class="px-4 py-3">Nama</th>
+                          <th class="px-4 py-3">Tipe</th>
+                          <th class="px-4 py-3">Ukuran</th>
+                          <th class="px-4 py-3 text-right">Aksi</th>
+                        </tr>
+                      </thead>
+                      <tbody class="divide-y divide-slate-200 bg-white">
+                        ${folderRowsHtml}
+                        ${fileRowsHtml}
+                      </tbody>
+                    </table>
+                  </div>
+                `;
+
+            tabContentEl.innerHTML = `${dropzoneHtml}${unifiedTableHtml}`;
+            tabContentEl.querySelectorAll('[data-open-folder]').forEach((el) => {
+              el.addEventListener('click', (e) => {
+                if ((e.target as HTMLElement).closest('[data-delete-folder]')) return;
+                currentFolder = (el as HTMLElement).dataset.openFolder || null;
+                renderFiles();
+          updateCharts();
+              });
+            });
+            tabContentEl.querySelectorAll('[data-delete-folder]').forEach((btn) => {
+              btn.addEventListener('click', async (e) => {
+                e.stopPropagation();
+                const fname = (btn as HTMLElement).dataset.deleteFolder;
+                if (!fname) return;
+                const folderFiles = allFiles.filter((f) =>
+                  (f.original_name || f.filename || '').startsWith(`${fname}/`)
+                );
+                const confirm = await Swal.fire({
+                  title: `Hapus folder "${fname}"?`,
+                  text:
+                    folderFiles.length > 0
+                      ? `${folderFiles.length} file di dalamnya akan dipindahkan ke Trash.`
+                      : 'Folder kosong akan dihapus dari daftar.',
+                  icon: 'warning',
+                  showCancelButton: true,
+                  confirmButtonColor: '#dc2626',
+                  cancelButtonColor: '#64748b',
+                  confirmButtonText: 'Ya, Hapus',
+                  cancelButtonText: 'Batal',
+                });
+                if (!confirm.isConfirmed) return;
+                for (const f of folderFiles) {
+                  await apiFetch(`/storage/files/${f.id}`, { method: 'DELETE' });
+                }
+                const folderObj = allFolders.find((fld) => fld.name === fname);
+                if (folderObj) {
+                  await apiFetch(`/storage/folders/${folderObj.id}`, { method: 'DELETE' });
+                }
+                showToast(`Folder "${fname}" dihapus.`);
+                loadDashboard();
+              });
+            });
+          }
+          setupDropzone();
+        } else {
+          const isTrash = activeTab === 'trash';
+          const totalItems = filtered.length;
+          const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+          if (currentPage > totalPages) currentPage = totalPages;
+          const startIdx = (currentPage - 1) * pageSize;
+          const pageItems = filtered.slice(startIdx, startIdx + pageSize);
+
+          tabContentEl.innerHTML = `
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
+              <table class="w-full text-left text-sm border-collapse">
+                <thead class="bg-slate-50 text-xs font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200">
+                  <tr>
+                    <th class="px-4 py-3">Nama File</th>
+                    <th class="px-4 py-3">Tipe</th>
+                    <th class="px-4 py-3">Ukuran</th>
+                    <th class="px-4 py-3 text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 bg-white">
+                  ${pageItems
+                    .map((f) => {
+                      const name = f.original_name || f.filename || f.id;
+                      const size = formatBytes(f.size_bytes ?? f.size ?? 0);
+                      const mime = f.mime_type || 'file';
+                      const actions = isTrash
+                        ? `${iconBtn('bg-brand-100 text-brand-900 hover:bg-brand-700 hover:text-white', `data-action="restore" data-id="${f.id}"`, icons.restore, 'Restore')}
+                           ${iconBtn('bg-red-50 text-red-700 hover:bg-red-600 hover:text-white', `data-action="perm-delete" data-id="${f.id}"`, icons.trash, 'Hapus Permanen')}`
+                        : `${mime.startsWith('image/') ? iconBtn('bg-brand-50 text-brand-700 hover:bg-brand-700 hover:text-white', `data-action="view" data-id="${f.id}" data-name="${name}"`, icons.view, 'Lihat Gambar') : ''}
+                           ${iconBtn('bg-brand-100 text-brand-900 hover:bg-brand-700 hover:text-white', `data-action="download" data-id="${f.id}" data-name="${name}"`, icons.download, 'Unduh')}
+                           ${iconBtn('bg-red-50 text-red-700 hover:bg-red-600 hover:text-white', `data-action="trash" data-id="${f.id}"`, icons.trash, 'Hapus')}`;
+                      return `
+                        <tr class="hover:bg-slate-50/80 transition">
+                          <td class="px-4 py-3 font-medium text-slate-800">${name}</td>
+                          <td class="px-4 py-3 text-slate-500">${mime}</td>
+                          <td class="px-4 py-3 text-slate-500">${size}</td>
+                          <td class="px-4 py-3 text-right space-x-1.5 whitespace-nowrap">${actions}</td>
+                        </tr>
+                      `;
+                    })
+                    .join('')}
+                </tbody>
+              </table>
+            </div>
+            <div class="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
+              <span>Halaman <strong>${currentPage}</strong> dari <strong>${totalPages}</strong> (${totalItems} item)</span>
+              <div class="flex items-center gap-1.5">
+                <button id="pg-prev" ${currentPage <= 1 ? 'disabled' : ''} class="rounded-lg border border-slate-200 px-3 py-1.5 font-semibold hover:bg-slate-50 disabled:opacity-40 cursor-pointer">‹ Prev</button>
+                <button id="pg-next" ${currentPage >= totalPages ? 'disabled' : ''} class="rounded-lg border border-slate-200 px-3 py-1.5 font-semibold hover:bg-slate-50 disabled:opacity-40 cursor-pointer">Next ›</button>
+              </div>
+            </div>
+          `;
+          document.getElementById('pg-prev')?.addEventListener('click', () => {
+            if (currentPage > 1) {
+              currentPage--;
+              renderFiles();
+          updateCharts();
+            }
+          });
+          document.getElementById('pg-next')?.addEventListener('click', () => {
+            if (currentPage < totalPages) {
+              currentPage++;
+              renderFiles();
+          updateCharts();
+            }
+          });
+        }
+      }
+
+      async function loadDashboard() {
+        const statusEl = document.getElementById('api-status')!;
+        try {
+          const [filesRes, quotaRes, trashRes, foldersRes] = await Promise.allSettled([
+            apiFetch<FileItem[] | { data?: FileItem[]; items?: FileItem[]; files?: FileItem[] }>('/storage/files'),
+            apiFetch<{ used_bytes?: number; quota_bytes?: number; plan?: string }>('/storage/quota'),
+            apiFetch<FileItem[] | { data?: FileItem[]; items?: FileItem[]; files?: FileItem[] }>('/storage/trash'),
+            apiFetch<FolderItem[] | { items?: FolderItem[] }>('/storage/folders'),
+          ]);
+
+          if (filesRes.status === 'fulfilled') {
+            const payload = filesRes.value;
+            allFiles = Array.isArray(payload)
+              ? payload
+              : payload.data ?? payload.items ?? payload.files ?? [];
+            const mediaCount = allFiles.filter((f) =>
+              /^(image|audio|video)\//.test(f.mime_type ?? '')
+            ).length;
+            const docCount = allFiles.length - mediaCount;
+
+            document.getElementById('kpi-total-files')!.textContent = String(allFiles.length);
+            document.getElementById('file-pill')!.textContent = `files: ${allFiles.length}`;
+            document.getElementById('kpi-total-media')!.textContent = String(mediaCount);
+            document.getElementById('kpi-total-docs')!.textContent = String(docCount);
+          }
+
+          if (trashRes.status === 'fulfilled') {
+            const tPayload = trashRes.value;
+            trashFiles = Array.isArray(tPayload)
+              ? tPayload
+              : tPayload.data ?? tPayload.items ?? tPayload.files ?? [];
+          }
+
+          if (foldersRes.status === 'fulfilled') {
+            const flPayload = foldersRes.value;
+            allFolders = Array.isArray(flPayload) ? flPayload : flPayload.items ?? [];
+          }
+
+          renderFiles();
+          updateCharts();
+
+          if (quotaRes.status === 'fulfilled') {
+            const q = quotaRes.value;
+            const used = q.used_bytes ?? 0;
+            const limit = q.quota_bytes ?? 1024 * 1024 * 1024;
+            const pct = limit > 0 ? Math.min(100, Math.round((used / limit) * 100)) : 0;
+            document.getElementById('kpi-storage-used')!.textContent = formatBytes(used);
+            document.getElementById('kpi-storage-limit')!.innerHTML = `
+              <span class="rounded-full bg-brand-50 text-brand-700 px-2 py-0.5 font-semibold">${pct}%</span>
+              <span class="text-slate-500 ml-1">dari ${formatBytes(limit)}</span>
+            `;
+            if (q.plan) {
+              document.getElementById('plan-badge')!.textContent = q.plan.toUpperCase();
+            }
+          }
+
+          statusEl.textContent = 'BE Terhubung';
+          statusEl.className = 'rounded-full bg-brand-50 text-brand-700 border border-brand-100 px-3 py-1 text-xs font-semibold';
+        } catch (err) {
+          statusEl.textContent = 'BE Offline';
+          statusEl.className = 'rounded-full bg-red-50 text-red-700 border border-red-200 px-3 py-1 text-xs font-semibold';
+          showToast(err instanceof Error ? err.message : 'Gagal memuat data.', true);
+          renderFiles();
+          updateCharts();
+        }
+      }
+
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = (btn as HTMLElement).dataset.nav || 'dashboard';
+          activeTab = target;
+          document.querySelectorAll('.nav-btn').forEach((b) => {
+            b.className = 'nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-brand-100 hover:bg-white/10 hover:text-white transition cursor-pointer';
+          });
+          btn.className = 'nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-white/15 text-white transition cursor-pointer';
+          renderFiles();
+          updateCharts();
+        });
+      });
+
+      async function handleFileAction(e: Event) {
+        const btn = (e.target as HTMLElement).closest('button[data-action]') as HTMLElement | null;
+        if (!btn) return;
+        const action = btn.dataset.action;
+        const id = btn.dataset.id;
+        if (!id) return;
+
+        try {
+          if (action === 'trash') {
+            const confirm = await Swal.fire({
+              title: 'Pindahkan ke Trash?',
+              text: 'File masih bisa dipulihkan dari menu Trash.',
+              icon: 'warning',
+              showCancelButton: true,
+              confirmButtonColor: '#0b6a4e',
+              cancelButtonColor: '#64748b',
+              confirmButtonText: 'Ya, Hapus',
+              cancelButtonText: 'Batal',
+            });
+            if (!confirm.isConfirmed) return;
+            await apiFetch(`/storage/files/${id}`, { method: 'DELETE' });
+            showToast('File dipindahkan ke Trash.');
+            loadDashboard();
+          } else if (action === 'restore') {
+            await apiFetch(`/storage/trash/${id}/restore`, { method: 'POST' });
+            showToast('File berhasil dikembalikan.');
+            loadDashboard();
+          } else if (action === 'perm-delete') {
+            const confirm = await Swal.fire({
+              title: 'Hapus Permanen?',
+              text: 'File akan dihapus selamanya dan tidak bisa dikembalikan.',
+              icon: 'error',
+              showCancelButton: true,
+              confirmButtonColor: '#dc2626',
+              cancelButtonColor: '#64748b',
+              confirmButtonText: 'Hapus Permanen',
+              cancelButtonText: 'Batal',
+            });
+            if (!confirm.isConfirmed) return;
+            await apiFetch(`/storage/trash/${id}`, { method: 'DELETE' });
+            showToast('File dihapus permanen.');
+            loadDashboard();
+          } else if (action === 'move') {
+            let targetFolderId = '';
+            let targetFolderName = '';
+            if (allFolders.length === 0) {
+              const { value: newName } = await Swal.fire({
+                title: 'Buat Folder & Pindahkan',
+                input: 'text',
+                inputPlaceholder: 'Masukkan nama folder tujuan...',
+                showCancelButton: true,
+                confirmButtonColor: '#0b6a4e',
+                confirmButtonText: 'Buat & Pindahkan',
+                cancelButtonText: 'Batal',
+                inputValidator: (v: string) => (!v || !v.trim() ? 'Nama folder tidak boleh kosong!' : null),
+              });
+              if (!newName || !newName.trim()) return;
+              const created = await apiFetch<{ id: string; name: string }>('/storage/folders', {
+                method: 'POST',
+                body: JSON.stringify({ name: newName.trim(), parent_id: null }),
+              });
+              targetFolderId = created.id;
+              targetFolderName = created.name || newName.trim();
+            } else {
+              const inputOptions = Object.fromEntries(allFolders.map((fld) => [fld.id, fld.name]));
+              const { value: folderId } = await Swal.fire({
+                title: 'Pindahkan ke Folder',
+                input: 'select',
+                inputOptions,
+                inputPlaceholder: 'Pilih folder tujuan',
+                showCancelButton: true,
+                confirmButtonColor: '#0b6a4e',
+                confirmButtonText: 'Pindahkan',
+                cancelButtonText: 'Batal',
+              });
+              if (!folderId) return;
+              targetFolderId = folderId;
+              targetFolderName = inputOptions[folderId] || 'folder';
+            }
+            await apiFetch(`/storage/files/${id}/move`, {
+              method: 'POST',
+              body: JSON.stringify({ folder_id: targetFolderId }),
+            });
+            showToast(`File dipindahkan ke "${targetFolderName}".`);
+            loadDashboard();
+          } else if (action === 'view') {
+            const token = getToken();
+            const res = await fetch(`${API_BASE_URL}/storage/files/${id}/download`, {
+              headers: token ? { Authorization: `Bearer ${token}` } : {},
+            });
+            if (!res.ok) throw new Error(`Gagal memuat gambar (HTTP ${res.status})`);
+            const blob = await res.blob();
+            const url = URL.createObjectURL(blob);
+            await Swal.fire({
+              title: btn.dataset.name || 'Preview Gambar',
+              imageUrl: url,
+              imageAlt: btn.dataset.name || 'Preview',
+              showCloseButton: true,
+              showConfirmButton: false,
+              width: 'auto',
+            });
+            URL.revokeObjectURL(url);
+          } else if (action === 'download') {
+            const token = getToken();
+            const res = await fetch(`${API_BASE_URL}/storage/files/${id}/download`, {
+              headers: token ? { Authorization: `Bearer ${token}` } : {},
+            });
+            if (!res.ok) throw new Error(`Gagal mengunduh (HTTP ${res.status})`);
+            const blob = await res.blob();
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = btn.dataset.name || 'download';
+            a.click();
+            URL.revokeObjectURL(url);
+          }
+        } catch (err) {
+          showToast(err instanceof Error ? err.message : 'Aksi gagal.', true);
+        }
+      }
+
+      document.getElementById('files-list')!.addEventListener('click', handleFileAction);
+      document.getElementById('tab-content')!.addEventListener('click', handleFileAction);
+      document.getElementById('tab-refresh-btn')!.addEventListener('click', loadDashboard);
+      document.getElementById('create-folder-btn')!.addEventListener('click', async () => {
+        const { value: name } = await Swal.fire({
+          title: 'Buat Folder Baru',
+          input: 'text',
+          inputPlaceholder: 'Masukkan nama folder...',
+          showCancelButton: true,
+          confirmButtonColor: '#0b6a4e',
+          confirmButtonText: 'Buat',
+          cancelButtonText: 'Batal',
+          inputValidator: (v: string) => (!v || !v.trim() ? 'Nama folder tidak boleh kosong!' : null),
+        });
+        if (!name || !name.trim()) return;
+        try {
+          await apiFetch('/storage/folders', {
+            method: 'POST',
+            body: JSON.stringify({ name: name.trim(), parent_id: null }),
+          });
+          showToast(`Folder "${name.trim()}" berhasil dibuat.`);
+          loadDashboard();
+        } catch (err) {
+          showToast(err instanceof Error ? err.message : 'Gagal membuat folder.', true);
+        }
+      });
+      async function uploadFileList(files: File[]) {
+        if (files.length === 0) return;
+        let successCount = 0;
+        for (const file of files) {
+          const formData = new FormData();
+          formData.append('file', file);
+          try {
+            await apiFetch('/storage/upload', { method: 'POST', body: formData });
+            successCount++;
+          } catch (err) {
+            showToast(err instanceof Error ? err.message : `Gagal mengunggah "${file.name}".`, true);
+          }
+        }
+        if (successCount > 0) {
+          showToast(
+            successCount === 1
+              ? `Berhasil mengunggah "${files[0].name}".`
+              : `Berhasil mengunggah ${successCount} file.`
+          );
+          loadDashboard();
+        }
+      }
+
+      async function handleUploadChange(e: Event) {
+        const input = e.target as HTMLInputElement;
+        const files = Array.from(input.files ?? []);
+        await uploadFileList(files);
+        input.value = '';
+      }
+
+      function setupDropzone() {
+        const dz = document.getElementById('dropzone');
+        if (!dz) return;
+        dz.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          dz.classList.add('border-brand-700', 'bg-brand-100/60');
+        });
+        dz.addEventListener('dragleave', () => {
+          dz.classList.remove('border-brand-700', 'bg-brand-100/60');
+        });
+        dz.addEventListener('drop', async (e) => {
+          e.preventDefault();
+          dz.classList.remove('border-brand-700', 'bg-brand-100/60');
+          const files = Array.from(e.dataTransfer?.files ?? []);
+          await uploadFileList(files);
+        });
+      }
+
+      document.getElementById('tab-upload-input')!.addEventListener('change', handleUploadChange);
+      document.getElementById('folder-upload-input')!.addEventListener('change', handleUploadChange);
+
+      document.querySelectorAll('.range-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeRange = Number((btn as HTMLElement).dataset.range || 30);
+          document.querySelectorAll('.range-btn').forEach((b) => {
+            b.className = 'range-btn px-3 py-1 rounded-full text-slate-500 hover:text-brand-700 cursor-pointer';
+          });
+          btn.className = 'range-btn px-3 py-1 rounded-full bg-brand-100 text-brand-900 cursor-pointer';
+          updateCharts();
+        });
+      });
+
+      document.getElementById('sidebar-toggle')?.addEventListener('click', () => {
+        const sb = document.getElementById('sidebar');
+        if (!sb) return;
+        const isCollapsed = sb.classList.contains('w-20');
+        sb.classList.toggle('w-60', isCollapsed);
+        sb.classList.toggle('w-20', !isCollapsed);
+        document.querySelectorAll('.sidebar-label').forEach((el) => {
+          el.classList.toggle('hidden', !isCollapsed);
+        });
+      });
+
+      document.getElementById('upgrade-pro-btn')?.addEventListener('click', async () => {
+        const confirm = await Swal.fire({
+          title: 'Upgrade ke Pro Plan?',
+          text: 'Kapasitas storage Anda akan meningkat dari 1 GB menjadi 100 GB.',
+          icon: 'question',
+          showCancelButton: true,
+          confirmButtonColor: '#0b6a4e',
+          confirmButtonText: 'Ya, Upgrade Sekarang',
+          cancelButtonText: 'Batal',
+        });
+        if (!confirm.isConfirmed) return;
+        try {
+          const res = await apiFetch<{ redirect_url?: string; snap_url?: string; token?: string }>('/payments/midtrans/checkout', {
+            method: 'POST',
+            body: JSON.stringify({ plan: 'pro' }),
+          });
+          const payUrl = res.redirect_url || res.snap_url;
+          if (payUrl) {
+            window.open(payUrl, '_blank');
+            showToast('Halaman pembayaran Midtrans dibuka di tab baru.');
+          } else {
+            showToast('Checkout Midtrans berhasil dibuat.');
+          }
+          await loadDashboard();
+          renderFiles();
+        } catch (err) {
+          showToast(err instanceof Error ? err.message : 'Gagal memulai pembayaran Midtrans.', true);
+        }
+      });
+
+      document.getElementById('refresh-btn')!.addEventListener('click', loadDashboard);
+      document.getElementById('logout-btn')!.addEventListener('click', () => {
+        clearAuth();
+        window.location.href = '/login';
+      });
+      document.getElementById('search-input')!.addEventListener('input', () => renderFiles());
+
+      document.getElementById('file-upload-input')!.addEventListener('change', handleUploadChange);
+
+      loadDashboard();
+    </script>
+  </body>
+</html>

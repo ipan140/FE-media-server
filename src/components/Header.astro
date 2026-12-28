@@ -23,9 +23,10 @@ const links = [
       <span class="grid h-8 w-8 place-items-center rounded-lg bg-brand-700 text-sm text-white dark:bg-brand-500 dark:text-slate-950" aria-hidden="true">{site.name.charAt(0)}</span>
       <span>{site.name}</span>
     </a>
-    <nav aria-label="Main" class="hidden items-center gap-6 text-sm font-medium md:flex">
+    <nav aria-label="Main" class="hidden items-center gap-5 text-sm font-medium md:flex">
       {links.map((l) => <a href={l.href} class="text-slate-600 hover:text-brand-700 dark:text-slate-300 dark:hover:text-brand-100">{l.label}</a>)}
-      <a href={`${home}#contact`} class="btn-primary py-2!">{dict.nav.contact}</a>
+      <a href={`${home}#contact`} class="text-slate-600 hover:text-brand-700 dark:text-slate-300 dark:hover:text-brand-100">{dict.nav.contact}</a>
+      <a href="/login" class="btn-primary py-2!">Login</a>
     </nav>
     <div class="flex items-center gap-1">
       <LanguageToggle locale={locale} alternates={alternates} />
@@ -36,7 +37,7 @@ const links = [
           <Icon name="menu" class="h-5 w-5" />
         </summary>
         <nav aria-label="Mobile" class="absolute right-0 mt-2 w-56 rounded-2xl border border-slate-200 bg-white p-2 shadow-lg dark:border-slate-800 dark:bg-slate-900">
-          {[...links, { href: `${home}#contact`, label: dict.nav.contact }].map((l) => (
+          {[...links, { href: `${home}#contact`, label: dict.nav.contact }, { href: '/login', label: 'Login' }].map((l) => (
             <a href={l.href} class="block rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800">{l.label}</a>
           ))}
         </nav>

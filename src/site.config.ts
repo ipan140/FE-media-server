@@ -7,7 +7,7 @@ export type Locale = 'en' | 'pt-br';
 
 export const site = {
   /** Business name shown in the header, footer and page titles. */
-  name: 'Studio Exemplo',
+  name: 'Media Cloud',
   /** Production URL (used for canonical links, sitemap and Open Graph). */
   url: 'https://example.com',
   /** First language = the one served at "/". The others get a prefix, e.g. /pt-br/. */

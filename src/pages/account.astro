@@ -1,0 +1,170 @@
+---
+import '../styles/global.css';
+import { site } from '../site.config';
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profil Saya — Media Cloud</title>
+    <style is:global define:vars={{
+      b50: site.colors.brand50,
+      b100: site.colors.brand100,
+      b500: site.colors.brand500,
+      b600: site.colors.brand600,
+      b700: site.colors.brand700,
+      b900: site.colors.brand900,
+    }}>
+      :root {
+        --brand-50: var(--b50);
+        --brand-100: var(--b100);
+        --brand-500: var(--b500);
+        --brand-600: var(--b600);
+        --brand-700: var(--b700);
+        --brand-900: var(--b900);
+      }
+    </style>
+  </head>
+  <body class="min-h-screen bg-slate-50 font-sans text-slate-800 antialiased flex flex-col">
+    <header class="sticky top-0 z-30 h-16 bg-white border-b border-slate-200 px-6 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/dashboard" class="w-8 h-8 rounded-lg bg-brand-700 text-white flex items-center justify-center font-extrabold text-sm">
+          M
+        </a>
+        <h1 class="text-lg font-bold text-slate-900">Profil Saya</h1>
+      </div>
+      <a href="/dashboard" class="btn-ghost !py-1.5 !px-4 !text-xs">
+        ← Kembali ke Dashboard
+      </a>
+    </header>
+
+    <main class="container-x flex-1 flex items-center justify-center py-10">
+      <div class="w-full max-w-lg card !p-8 shadow-lg shadow-slate-200/60">
+        <!-- Avatar -->
+        <div class="flex flex-col items-center mb-6">
+          <div class="relative">
+            <img id="avatar-preview" src="" alt="Avatar" class="hidden w-24 h-24 rounded-full object-cover border-4 border-brand-100" />
+            <div id="avatar-fallback" class="w-24 h-24 rounded-full bg-brand-700 text-white flex items-center justify-center font-bold text-3xl border-4 border-brand-100">
+              D
+            </div>
+          </div>
+          <label class="mt-3 text-xs font-bold text-brand-700 hover:text-brand-900 cursor-pointer">
+            Ubah Foto Profile
+            <input id="avatar-input" type="file" accept="image/*" class="hidden" />
+          </label>
+        </div>
+
+        <form id="profile-form" class="space-y-4">
+          <div>
+            <label for="prof-username" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+              Nama / Username
+            </label>
+            <input
+              id="prof-username"
+              type="text"
+              required
+              class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-500/20 transition"
+            />
+          </div>
+
+          <div>
+            <label for="prof-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+              Email
+            </label>
+            <input
+              id="prof-email"
+              type="email"
+              required
+              class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-500/20 transition"
+            />
+          </div>
+
+          <div>
+            <label for="prof-plan" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+              Plan
+            </label>
+            <input
+              id="prof-plan"
+              type="text"
+              disabled
+              value="FREE"
+              class="w-full rounded-xl border border-slate-200 bg-slate-100 px-4 py-2.5 text-sm text-slate-500 cursor-not-allowed"
+            />
+          </div>
+
+          <div class="pt-2">
+            <button type="submit" class="btn-primary !rounded-xl px-6 cursor-pointer">
+              Simpan Perubahan
+            </button>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <script>
+      import Swal from 'sweetalert2';
+      import { getToken, getUser, setAuth, apiFetch } from '../lib/api';
+
+      const token = getToken();
+      if (!token) {
+        window.location.href = '/login';
+      }
+
+      const user = getUser() ?? {};
+      const usernameInput = document.getElementById('prof-username') as HTMLInputElement;
+      const emailInput = document.getElementById('prof-email') as HTMLInputElement;
+      const planInput = document.getElementById('prof-plan') as HTMLInputElement;
+      const avatarPreview = document.getElementById('avatar-preview') as HTMLImageElement;
+      const avatarFallback = document.getElementById('avatar-fallback')!;
+
+      usernameInput.value = user.username || (user.email ? user.email.split('@')[0] : 'demo');
+      emailInput.value = user.email || 'demo@example.com';
+      avatarFallback.textContent = (usernameInput.value || 'D').charAt(0).toUpperCase();
+
+      const savedAvatar = localStorage.getItem('media_cloud_avatar');
+      if (savedAvatar) {
+        avatarPreview.src = savedAvatar;
+        avatarPreview.classList.remove('hidden');
+        avatarFallback.classList.add('hidden');
+      }
+
+      apiFetch<{ plan?: string }>('/storage/quota')
+        .then((q) => {
+          if (q.plan) planInput.value = q.plan.toUpperCase();
+        })
+        .catch(() => {});
+
+      document.getElementById('avatar-input')!.addEventListener('change', (e) => {
+        const file = (e.target as HTMLInputElement).files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const dataUrl = String(reader.result || '');
+          localStorage.setItem('media_cloud_avatar', dataUrl);
+          avatarPreview.src = dataUrl;
+          avatarPreview.classList.remove('hidden');
+          avatarFallback.classList.add('hidden');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('profile-form')!.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const updated = {
+          ...user,
+          username: usernameInput.value.trim(),
+          email: emailInput.value.trim(),
+        };
+        if (token) setAuth(token, updated);
+        Swal.fire({
+          icon: 'success',
+          title: 'Profil Disimpan',
+          text: 'Perubahan profil Anda telah disimpan.',
+          confirmButtonColor: '#0b6a4e',
+        });
+      });
+    </script>
+  </body>
+</html>

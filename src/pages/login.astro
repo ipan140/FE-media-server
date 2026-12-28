@@ -1,0 +1,228 @@
+---
+import '../styles/global.css';
+import { site } from '../site.config';
+
+const brandVars = {
+  'brand-50': site.colors.brand50,
+  'brand-100': site.colors.brand100,
+  'brand-500': site.colors.brand500,
+  'brand-600': site.colors.brand600,
+  'brand-700': site.colors.brand700,
+  'brand-900': site.colors.brand900,
+};
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Masuk — Media Cloud</title>
+    <style is:global define:vars={{
+      b50: site.colors.brand50,
+      b100: site.colors.brand100,
+      b500: site.colors.brand500,
+      b600: site.colors.brand600,
+      b700: site.colors.brand700,
+      b900: site.colors.brand900,
+    }}>
+      :root {
+        --brand-50: var(--b50);
+        --brand-100: var(--b100);
+        --brand-500: var(--b500);
+        --brand-600: var(--b600);
+        --brand-700: var(--b700);
+        --brand-900: var(--b900);
+      }
+    </style>
+  </head>
+  <body class="min-h-screen bg-gradient-to-b from-brand-50/70 via-white to-slate-50 font-sans text-slate-800 antialiased flex flex-col">
+    <!-- Top Mini Header -->
+    <header class="border-b border-slate-200/80 bg-white/85 backdrop-blur">
+      <div class="container-x h-16 flex items-center justify-between">
+        <a href="/" class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-lg bg-brand-700 text-white flex items-center justify-center font-bold text-sm">
+            M
+          </span>
+          <span class="font-bold text-slate-900 tracking-tight">Media Cloud</span>
+        </a>
+        <a href="/" class="btn-ghost !py-1.5 !px-4 !text-xs">
+          ← Kembali ke Beranda
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Login Card -->
+    <main class="container-x flex-1 flex items-center justify-center py-10">
+      <div class="w-full max-w-md card !p-8 shadow-lg shadow-slate-200/60">
+        <div class="text-center mb-6">
+          <h1 class="text-2xl font-bold tracking-tight text-slate-900">Selamat Datang</h1>
+          <p class="text-sm text-slate-500 mt-1">Masuk atau daftar untuk mengelola Media Cloud Anda</p>
+        </div>
+
+        <div>
+          <!-- Mode Tabs -->
+          <div class="grid grid-cols-2 rounded-xl bg-slate-100 p-1 mb-6">
+            <button
+              type="button"
+              id="tab-login"
+              class="py-2 text-sm font-semibold rounded-lg bg-white text-brand-700 shadow-sm transition cursor-pointer"
+            >
+              Masuk
+            </button>
+            <button
+              type="button"
+              id="tab-register"
+              class="py-2 text-sm font-semibold rounded-lg text-slate-500 hover:text-slate-700 transition cursor-pointer"
+            >
+              Daftar
+            </button>
+          </div>
+
+          <div id="alert-box" class="hidden mb-4 rounded-xl px-4 py-3 text-sm font-medium"></div>
+
+          <form id="auth-form" class="space-y-4">
+            <div id="username-group" class="hidden">
+              <label for="username" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+                Username
+              </label>
+              <input
+                id="username"
+                type="text"
+                placeholder="nama_pengguna"
+                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-500/20 transition"
+              />
+            </div>
+
+            <div>
+              <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+                Email
+              </label>
+              <input
+                id="email"
+                type="email"
+                required
+                value="demo@example.com"
+                placeholder="demo@example.com"
+                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-500/20 transition"
+              />
+            </div>
+
+            <div>
+              <label for="password" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+                Password
+              </label>
+              <input
+                id="password"
+                type="password"
+                required
+                value="password123"
+                placeholder="••••••••"
+                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-500/20 transition"
+              />
+            </div>
+
+            <button
+              type="submit"
+              id="submit-btn"
+              class="btn-primary w-full !rounded-xl cursor-pointer"
+            >
+              Masuk ke Dashboard
+            </button>
+          </form>
+
+          <div class="mt-6 rounded-xl bg-brand-50 border border-brand-100 p-4 text-xs text-brand-900">
+            <p class="font-semibold mb-1">Akun Demo (otomatis ter-seed):</p>
+            <p>Email: <code class="font-mono font-semibold">demo@example.com</code></p>
+            <p>Password: <code class="font-mono font-semibold">password123</code></p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      import { apiFetch, getToken, setAuth } from '../lib/api';
+
+      if (getToken()) {
+        window.location.href = '/dashboard';
+      }
+
+      let mode: 'login' | 'register' = 'login';
+      const tabLogin = document.getElementById('tab-login')!;
+      const tabRegister = document.getElementById('tab-register')!;
+      const usernameGroup = document.getElementById('username-group')!;
+      const submitBtn = document.getElementById('submit-btn')!;
+      const alertBox = document.getElementById('alert-box')!;
+      const form = document.getElementById('auth-form') as HTMLFormElement;
+
+      function showAlert(msg: string, isError = true) {
+        alertBox.textContent = msg;
+        alertBox.className = isError
+          ? 'mb-4 rounded-xl px-4 py-3 text-sm font-medium bg-red-50 text-red-700 border border-red-200'
+          : 'mb-4 rounded-xl px-4 py-3 text-sm font-medium bg-brand-50 text-brand-900 border border-brand-100';
+      }
+
+      function setMode(next: 'login' | 'register') {
+        mode = next;
+        alertBox.className = 'hidden';
+        if (mode === 'login') {
+          tabLogin.className = 'py-2 text-sm font-semibold rounded-lg bg-white text-brand-700 shadow-sm transition cursor-pointer';
+          tabRegister.className = 'py-2 text-sm font-semibold rounded-lg text-slate-500 hover:text-slate-700 transition cursor-pointer';
+          usernameGroup.classList.add('hidden');
+          submitBtn.textContent = 'Masuk ke Dashboard';
+        } else {
+          tabRegister.className = 'py-2 text-sm font-semibold rounded-lg bg-white text-brand-700 shadow-sm transition cursor-pointer';
+          tabLogin.className = 'py-2 text-sm font-semibold rounded-lg text-slate-500 hover:text-slate-700 transition cursor-pointer';
+          usernameGroup.classList.remove('hidden');
+          submitBtn.textContent = 'Daftar Akun Baru';
+        }
+      }
+
+      tabLogin.addEventListener('click', () => setMode('login'));
+      tabRegister.addEventListener('click', () => setMode('register'));
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = (document.getElementById('email') as HTMLInputElement).value.trim();
+        const password = (document.getElementById('password') as HTMLInputElement).value;
+        const username = (document.getElementById('username') as HTMLInputElement).value.trim();
+
+        submitBtn.setAttribute('disabled', 'true');
+        const originalText = submitBtn.textContent;
+        submitBtn.textContent = 'Memproses...';
+
+        try {
+          if (mode === 'login') {
+            const data = await apiFetch<{ token?: string; access_token?: string; user?: Record<string, string> }>(
+              '/auth/login',
+              {
+                method: 'POST',
+                body: JSON.stringify({ email, password }),
+              }
+            );
+            const token = data.token || data.access_token;
+            if (!token) throw new Error('Token tidak ditemukan pada response server.');
+            setAuth(token, data.user ?? { email });
+            window.location.href = '/dashboard';
+          } else {
+            await apiFetch('/auth/register', {
+              method: 'POST',
+              body: JSON.stringify({
+                username: username || email.split('@')[0],
+                email,
+                password,
+              }),
+            });
+            showAlert('Akun berhasil dibuat! Silakan masuk.', false);
+            setMode('login');
+          }
+        } catch (err) {
+          showAlert(err instanceof Error ? err.message : 'Gagal terhubung ke server.');
+        } finally {
+          submitBtn.removeAttribute('disabled');
+          submitBtn.textContent = originalText;
+        }
+      });
+    </script>
+  </body>
+</html>
