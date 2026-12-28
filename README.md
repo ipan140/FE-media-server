@@ -1,4 +1,4 @@
-# Media Cloud — Frontend (`astro-balcao`)
+# Media Cloud — Frontend
 
 Frontend web untuk **Media Cloud** yang dibangun menggunakan **Astro**, **Tailwind CSS v4**, dan **SweetAlert2**, terhubung ke backend **Rust (`media-server`)**.
 
