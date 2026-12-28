@@ -80,12 +80,6 @@ const brandVars = {
           </nav>
         </div>
 
-        <div class="p-3 border-t border-white/10">
-          <button id="logout-btn" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-brand-100 hover:bg-white/10 hover:text-white text-sm font-medium transition cursor-pointer" title="Keluar">
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-            <span class="sidebar-label whitespace-nowrap">Keluar</span>
-          </button>
-        </div>
       </aside>
 
       <!-- Main Area -->
@@ -1365,8 +1359,13 @@ const brandVars = {
           });
           const payUrl = res.redirect_url || res.snap_url;
           if (payUrl) {
-            window.open(payUrl, '_blank');
-            showToast('Halaman pembayaran Midtrans dibuka di tab baru.');
+            await Swal.fire({
+              title: 'Pembayaran Midtrans',
+              html: `<iframe src="${payUrl}" class="w-full h-[540px] rounded-xl border border-slate-200" allow="payment"></iframe>`,
+              width: 520,
+              showCloseButton: true,
+              showConfirmButton: false,
+            });
           } else {
             showToast('Checkout Midtrans berhasil dibuat.');
           }

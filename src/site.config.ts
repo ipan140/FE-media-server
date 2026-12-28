@@ -3,7 +3,7 @@
  * Edit this file first: business name, contact links, colours and languages.
  * Everything below is SAMPLE data. Replace it before publishing your site.
  */
-export type Locale = 'en' | 'pt-br';
+export type Locale = 'en' | 'id';
 
 export const site = {
   /** Business name shown in the header, footer and page titles. */
@@ -12,7 +12,7 @@ export const site = {
   url: 'https://example.com',
   /** First language = the one served at "/". The others get a prefix, e.g. /pt-br/. */
   defaultLocale: 'en' as Locale,
-  locales: ['en', 'pt-br'] as Locale[],
+  locales: ['en', 'id'] as Locale[],
   contact: {
     email: 'hello@example.com',
     /** WhatsApp number in international format, digits only (country + area code + number). */

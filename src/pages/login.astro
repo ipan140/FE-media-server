@@ -37,21 +37,6 @@ const brandVars = {
     </style>
   </head>
   <body class="min-h-screen bg-gradient-to-b from-brand-50/70 via-white to-slate-50 font-sans text-slate-800 antialiased flex flex-col">
-    <!-- Top Mini Header -->
-    <header class="border-b border-slate-200/80 bg-white/85 backdrop-blur">
-      <div class="container-x h-16 flex items-center justify-between">
-        <a href="/" class="flex items-center gap-2.5">
-          <span class="w-8 h-8 rounded-lg bg-brand-700 text-white flex items-center justify-center font-bold text-sm">
-            M
-          </span>
-          <span class="font-bold text-slate-900 tracking-tight">Media Cloud</span>
-        </a>
-        <a href="/" class="btn-ghost !py-1.5 !px-4 !text-xs">
-          ← Kembali ke Beranda
-        </a>
-      </div>
-    </header>
-
     <!-- Main Login Card -->
     <main class="container-x flex-1 flex items-center justify-center py-10">
       <div class="w-full max-w-md card !p-8 shadow-lg shadow-slate-200/60">
@@ -102,8 +87,7 @@ const brandVars = {
                 id="email"
                 type="email"
                 required
-                value="demo@example.com"
-                placeholder="demo@example.com"
+                placeholder="nama@email.com"
                 class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-500/20 transition"
               />
             </div>
@@ -116,7 +100,6 @@ const brandVars = {
                 id="password"
                 type="password"
                 required
-                value="password123"
                 placeholder="••••••••"
                 class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-500/20 transition"
               />
@@ -130,12 +113,6 @@ const brandVars = {
               Masuk ke Dashboard
             </button>
           </form>
-
-          <div class="mt-6 rounded-xl bg-brand-50 border border-brand-100 p-4 text-xs text-brand-900">
-            <p class="font-semibold mb-1">Akun Demo (otomatis ter-seed):</p>
-            <p>Email: <code class="font-mono font-semibold">demo@example.com</code></p>
-            <p>Password: <code class="font-mono font-semibold">password123</code></p>
-          </div>
         </div>
       </div>
     </main>
